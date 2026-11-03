@@ -1,13 +1,28 @@
 # Home Assistant generated state and runtime files
 .storage/
+**/.storage/
+.cache/
+**/.cache/
+.cloud/
+**/.cloud/
+deps/
+**/deps/
+tts/
+**/tts/
 .ha_run.lock
+**/.ha_run.lock
 .HA_VERSION
+**/.HA_VERSION
 home-assistant.log*
+**/home-assistant.log*
 home-assistant_v2.db*
+**/home-assistant_v2.db*
 
 # Local secrets
 secrets.yaml
+**/secrets.yaml
 *.secret.yaml
+**/*.secret.yaml
 
 # Local/editor files
 .DS_Store
