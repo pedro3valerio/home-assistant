@@ -1,0 +1,541 @@
+{
+  "views": [
+    {
+      "title": "Cozinha",
+      "path": "cozinha",
+      "type": "sections",
+      "max_columns": 1,
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "heading",
+              "heading": "Cozinha"
+            },
+            {
+              "type": "button",
+              "entity": "script.dishwasher_start_eco_45",
+              "name": "Iniciar lavagem",
+              "icon": "mdi:dishwasher",
+              "show_state": false,
+              "tap_action": {
+                "action": "call-service",
+                "service": "script.turn_on",
+                "target": {
+                  "entity_id": "script.dishwasher_start_eco_45"
+                },
+                "confirmation": {
+                  "text": "Iniciar Eco 45 °C com extra seco e abrir porta?"
+                }
+              }
+            },
+            {
+              "type": "heading",
+              "heading": "Despertadores — Estores Escritório"
+            },
+            {
+              "type": "entities",
+              "title": "Escritório — Despertador 08:30",
+              "show_header_toggle": false,
+              "state_color": true,
+              "entities": [
+                {
+                  "entity": "input_boolean.agendamento_estores_escritorio",
+                  "name": "Ativo"
+                },
+                {
+                  "entity": "input_datetime.despertador_estores_escritorio_0830",
+                  "name": "Hora"
+                }
+              ]
+            },
+            {
+              "type": "entities",
+              "title": "Escritório — Despertador 09:15",
+              "show_header_toggle": false,
+              "state_color": true,
+              "entities": [
+                {
+                  "entity": "input_boolean.agendamento_estores_escritorio_0915",
+                  "name": "Ativo"
+                },
+                {
+                  "entity": "input_datetime.despertador_estores_escritorio_0915",
+                  "name": "Hora"
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "heading": "Aspirador — Jarbas"
+            },
+            {
+              "type": "entities",
+              "title": "Estado e configuração",
+              "show_header_toggle": false,
+              "state_color": true,
+              "entities": [
+                {
+                  "entity": "vacuum.jarbas",
+                  "name": "Aspirador"
+                },
+                {
+                  "entity": "sensor.jarbas_bateria",
+                  "name": "Bateria"
+                },
+                {
+                  "entity": "sensor.jarbas_estado",
+                  "name": "Estado"
+                },
+                {
+                  "entity": "sensor.jarbas_divisao_atual",
+                  "name": "Divisão atual"
+                },
+                {
+                  "entity": "select.jarbas_modo_de_limpeza",
+                  "name": "Modo de limpeza"
+                },
+                {
+                  "entity": "select.jarbas_intensidade_da_esfregona",
+                  "name": "Quantidade de água"
+                },
+                {
+                  "entity": "select.jarbas_modo_esfregona",
+                  "name": "Modo da esfregona"
+                },
+                {
+                  "entity": "select.hall_jarbas_carpets_when_mopping",
+                  "name": "Tapetes durante lavagem"
+                },
+                {
+                  "entity": "switch.hall_jarbas_carpet_boost",
+                  "name": "Reforço em tapetes"
+                },
+                {
+                  "entity": "select.jarbas_mapa_selecionado",
+                  "name": "Mapa"
+                }
+              ]
+            },
+            {
+              "type": "grid",
+              "columns": 2,
+              "square": false,
+              "cards": [
+                {
+                  "type": "button",
+                  "name": "Iniciar limpeza",
+                  "icon": "mdi:play-circle",
+                  "show_state": false,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "vacuum.start",
+                    "target": {
+                      "entity_id": "vacuum.jarbas"
+                    },
+                    "confirmation": {
+                      "text": "Iniciar a limpeza do Jarbas?"
+                    }
+                  }
+                },
+                {
+                  "type": "button",
+                  "name": "Voltar à base",
+                  "icon": "mdi:home-import-outline",
+                  "show_state": false,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "vacuum.return_to_base",
+                    "target": {
+                      "entity_id": "vacuum.jarbas"
+                    }
+                  }
+                },
+                {
+                  "type": "button",
+                  "name": "Limpeza localizada",
+                  "icon": "mdi:target",
+                  "show_state": false,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "vacuum.clean_spot",
+                    "target": {
+                      "entity_id": "vacuum.jarbas"
+                    }
+                  }
+                },
+                {
+                  "type": "button",
+                  "name": "Localizar Jarbas",
+                  "icon": "mdi:map-marker",
+                  "show_state": false,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "vacuum.locate",
+                    "target": {
+                      "entity_id": "vacuum.jarbas"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "heading": "Potência de aspiração"
+            },
+            {
+              "type": "grid",
+              "columns": 2,
+              "square": false,
+              "cards": [
+                {
+                  "type": "button",
+                  "name": "Quiet",
+                  "icon": "mdi:volume-low",
+                  "show_state": false,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "vacuum.set_fan_speed",
+                    "target": {
+                      "entity_id": "vacuum.jarbas"
+                    },
+                    "data": {
+                      "fan_speed": "quiet"
+                    }
+                  }
+                },
+                {
+                  "type": "button",
+                  "name": "Balanced",
+                  "icon": "mdi:fan",
+                  "show_state": false,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "vacuum.set_fan_speed",
+                    "target": {
+                      "entity_id": "vacuum.jarbas"
+                    },
+                    "data": {
+                      "fan_speed": "balanced"
+                    }
+                  }
+                },
+                {
+                  "type": "button",
+                  "name": "Turbo",
+                  "icon": "mdi:fan-plus",
+                  "show_state": false,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "vacuum.set_fan_speed",
+                    "target": {
+                      "entity_id": "vacuum.jarbas"
+                    },
+                    "data": {
+                      "fan_speed": "turbo"
+                    }
+                  }
+                },
+                {
+                  "type": "button",
+                  "name": "Max",
+                  "icon": "mdi:fan-speed-3",
+                  "show_state": false,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "vacuum.set_fan_speed",
+                    "target": {
+                      "entity_id": "vacuum.jarbas"
+                    },
+                    "data": {
+                      "fan_speed": "max"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "heading": "Limpeza por divisão"
+            },
+            {
+              "type": "grid",
+              "columns": 2,
+              "square": false,
+              "cards": [
+                {
+                  "type": "button",
+                  "name": "Sala",
+                  "icon": "mdi:sofa",
+                  "show_state": false,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "vacuum.clean_area",
+                    "target": {
+                      "entity_id": "vacuum.jarbas"
+                    },
+                    "data": {
+                      "cleaning_area_id": [
+                        "sala_de_estar"
+                      ]
+                    },
+                    "confirmation": {
+                      "text": "Limpar apenas a Sala?"
+                    }
+                  }
+                },
+                {
+                  "type": "button",
+                  "name": "Cozinha",
+                  "icon": "mdi:countertop",
+                  "show_state": false,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "vacuum.clean_area",
+                    "target": {
+                      "entity_id": "vacuum.jarbas"
+                    },
+                    "data": {
+                      "cleaning_area_id": [
+                        "cozinha"
+                      ]
+                    },
+                    "confirmation": {
+                      "text": "Limpar apenas a Cozinha?"
+                    }
+                  }
+                },
+                {
+                  "type": "button",
+                  "name": "Quarto",
+                  "icon": "mdi:bed",
+                  "show_state": false,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "vacuum.clean_area",
+                    "target": {
+                      "entity_id": "vacuum.jarbas"
+                    },
+                    "data": {
+                      "cleaning_area_id": [
+                        "quarto"
+                      ]
+                    },
+                    "confirmation": {
+                      "text": "Limpar apenas o Quarto?"
+                    }
+                  }
+                },
+                {
+                  "type": "button",
+                  "name": "Hall",
+                  "icon": "mdi:door-open",
+                  "show_state": false,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "vacuum.clean_area",
+                    "target": {
+                      "entity_id": "vacuum.jarbas"
+                    },
+                    "data": {
+                      "cleaning_area_id": [
+                        "hall"
+                      ]
+                    },
+                    "confirmation": {
+                      "text": "Limpar apenas o Hall?"
+                    }
+                  }
+                },
+                {
+                  "type": "button",
+                  "name": "Escritório",
+                  "icon": "mdi:desk",
+                  "show_state": false,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "vacuum.clean_area",
+                    "target": {
+                      "entity_id": "vacuum.jarbas"
+                    },
+                    "data": {
+                      "cleaning_area_id": [
+                        "escritorio"
+                      ]
+                    },
+                    "confirmation": {
+                      "text": "Limpar apenas o Escritório?"
+                    }
+                  }
+                },
+                {
+                  "type": "button",
+                  "name": "Corredor",
+                  "icon": "mdi:arrow-left-right",
+                  "show_state": false,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "vacuum.clean_area",
+                    "target": {
+                      "entity_id": "vacuum.jarbas"
+                    },
+                    "data": {
+                      "cleaning_area_id": [
+                        "corredor"
+                      ]
+                    },
+                    "confirmation": {
+                      "text": "Limpar apenas o Corredor?"
+                    }
+                  }
+                },
+                {
+                  "type": "button",
+                  "name": "Quarto secundário",
+                  "icon": "mdi:bed-outline",
+                  "show_state": false,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "vacuum.clean_area",
+                    "target": {
+                      "entity_id": "vacuum.jarbas"
+                    },
+                    "data": {
+                      "cleaning_area_id": [
+                        "quarto_secundario"
+                      ]
+                    },
+                    "confirmation": {
+                      "text": "Limpar apenas o Quarto secundário?"
+                    }
+                  }
+                },
+                {
+                  "type": "button",
+                  "name": "WC Guest",
+                  "icon": "mdi:toilet",
+                  "show_state": false,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "vacuum.clean_area",
+                    "target": {
+                      "entity_id": "vacuum.jarbas"
+                    },
+                    "data": {
+                      "cleaning_area_id": [
+                        "wc_guest"
+                      ]
+                    },
+                    "confirmation": {
+                      "text": "Limpar apenas o WC Guest?"
+                    }
+                  }
+                },
+                {
+                  "type": "button",
+                  "name": "WC",
+                  "icon": "mdi:toilet",
+                  "show_state": false,
+                  "tap_action": {
+                    "action": "call-service",
+                    "service": "vacuum.clean_area",
+                    "target": {
+                      "entity_id": "vacuum.jarbas"
+                    },
+                    "data": {
+                      "cleaning_area_id": [
+                        "wc"
+                      ]
+                    },
+                    "confirmation": {
+                      "text": "Limpar apenas o WC?"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "heading",
+              "heading": "Base e esfregona"
+            },
+            {
+              "type": "entities",
+              "title": "Manutenção da base",
+              "show_header_toggle": false,
+              "state_color": true,
+              "entities": [
+                {
+                  "entity": "button.hall_jarbas_dock_wash_mop",
+                  "name": "Lavar esfregona"
+                },
+                {
+                  "entity": "button.hall_jarbas_dock_start_drying",
+                  "name": "Iniciar secagem"
+                },
+                {
+                  "entity": "button.hall_jarbas_dock_stop_drying",
+                  "name": "Parar secagem"
+                },
+                {
+                  "entity": "binary_sensor.hall_jarbas_dock_washing",
+                  "name": "Lavagem em curso"
+                },
+                {
+                  "entity": "binary_sensor.hall_jarbas_dock_drying",
+                  "name": "Secagem em curso"
+                },
+                {
+                  "entity": "binary_sensor.jarbas_esfregona_acoplada",
+                  "name": "Esfregona acoplada"
+                },
+                {
+                  "entity": "binary_sensor.jarbas_caixa_de_agua_acoplada",
+                  "name": "Depósito de água acoplado"
+                },
+                {
+                  "entity": "binary_sensor.jarbas_escassez_de_agua",
+                  "name": "Água insuficiente"
+                }
+              ]
+            },
+            {
+              "type": "entity",
+              "entity": "sensor.recolha_de_lixo_hoje",
+              "name": "Recolha de lixo hoje",
+              "icon": "mdi:trash-can-alert-outline",
+              "state_color": true
+            },
+            {
+              "type": "markdown",
+              "title": "Recolha de lixo",
+              "content": "## 📅 Calendário semanal\n\n| Dia | Recolha prevista |\n|---|---|\n| Domingo | 23:00 — Indiferenciados (cinzento)<br>23:00 — Papel/cartão (azul) |\n| Segunda-feira | 23:00 — Biorresíduos (castanho)<br>23:00 — Embalagens plástico/metal (amarelo) |\n| Terça-feira | 23:00 — Indiferenciados (cinzento) |\n| Quarta-feira | 13:00 — Vidro (verde)<br>23:00 — Biorresíduos (castanho)<br>23:00 — Papel/cartão (azul) |\n| Quinta-feira | 23:00 — Indiferenciados (cinzento)<br>23:00 — Embalagens plástico/metal (amarelo) |\n| Sexta-feira | 23:00 — Biorresíduos (castanho) |\n| Sábado | Sem recolha programada |\n\n[Fonte: calendário oficial da Portela](https://www.valorsul.pt/media/0c2b0km2/porta-a-porta_predios_portela.pdf) · [SIMAR — horários e tipos de recolha](https://www.simar-louresodivelas.pt/index.php/tipos-de-recolha)"
+            },
+            {
+              "type": "heading",
+              "heading": "Tarefas da Casa"
+            },
+            {
+              "type": "todo-list",
+              "entity": "todo.to_do",
+              "title": "Para fazer",
+              "hide_completed": true
+            },
+            {
+              "type": "todo-list",
+              "entity": "todo.in_progress",
+              "title": "Em curso",
+              "hide_completed": true
+            },
+            {
+              "type": "todo-list",
+              "entity": "todo.done",
+              "title": "Concluídas",
+              "hide_completed": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

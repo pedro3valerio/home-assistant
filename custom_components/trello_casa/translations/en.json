@@ -1,0 +1,32 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect Trello Casa",
+        "description": "Enter the Trello API key and token.",
+        "data": {
+          "api_key": "API key",
+          "token": "Token"
+        }
+      },
+      "board": {
+        "title": "Select board",
+        "description": "Select the board to synchronize.",
+        "data": {
+          "board_id": "Board"
+        }
+      },
+      "mapping": {
+        "title": "Map users",
+        "description": "Map Pedro and Catarina to the corresponding Home Assistant users."
+      }
+    },
+    "error": {
+      "auth_error": "Could not authenticate with Trello.",
+      "cannot_connect": "Could not read the selected board.",
+      "invalid_board": "The selected board is no longer available.",
+      "no_boards": "The account has no accessible boards.",
+      "duplicate_user": "Each Home Assistant user can only be mapped once."
+    }
+  }
+}

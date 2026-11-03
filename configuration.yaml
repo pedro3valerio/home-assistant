@@ -1,0 +1,76 @@
+
+# Loads default set of integrations. Do not remove.
+default_config:
+
+input_boolean:
+  agendamento_estores_cozinha:
+    name: Agendamento Estores Cozinha
+    icon: mdi:blinds-open
+    initial: true
+  agendamento_estores_escritorio:
+    name: Despertador Escritório — 08:30
+    icon: mdi:blinds
+    initial: false
+  agendamento_estores_escritorio_0915:
+    name: Despertador Escritório — 09:15
+    icon: mdi:blinds
+    initial: false
+  luz_cozinha_ligada_por_sensor:
+    name: Luz cozinha ligada por sensor
+    icon: mdi:motion-sensor
+    initial: false
+
+input_datetime:
+  despertador_estores_escritorio_0830:
+    name: Hora despertador escritório 08:30
+    has_date: false
+    has_time: true
+    icon: mdi:clock-outline
+    initial: "08:30:00"
+  despertador_estores_escritorio_0915:
+    name: Hora despertador escritório 09:15
+    has_date: false
+    has_time: true
+    icon: mdi:clock-outline
+    initial: "09:15:00"
+
+timer:
+  inibicao_sensor_cozinha:
+    name: Inibição sensor cozinha
+    duration: "00:05:00"
+
+template:
+  - sensor:
+      - name: Recolha de lixo hoje
+        unique_id: recolha_lixo_hoje
+        icon: mdi:trash-can-outline
+        state: >
+          {% set day = now().weekday() %}
+          {% if day == 0 %}
+            Biorresíduos (castanho) · Embalagens plástico/metal (amarelo)
+          {% elif day == 1 %}
+            Indiferenciados (cinzento)
+          {% elif day == 2 %}
+            Vidro (verde) · Biorresíduos (castanho) · Papel/cartão (azul)
+          {% elif day == 3 %}
+            Indiferenciados (cinzento) · Embalagens plástico/metal (amarelo)
+          {% elif day == 4 %}
+            Biorresíduos (castanho)
+          {% elif day == 5 %}
+            Sem recolha programada
+          {% else %}
+            Indiferenciados (cinzento) · Papel/cartão (azul)
+          {% endif %}
+        attributes:
+          dia_semana: >
+            {% set days = ['segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado', 'domingo'] %}
+            {{ days[now().weekday()] }}
+          calendario: Portela — SIMAR / Valorsul
+
+# Load frontend themes from the themes folder
+frontend:
+  themes: !include_dir_merge_named themes
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml

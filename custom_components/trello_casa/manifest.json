@@ -1,0 +1,11 @@
+{
+  "domain": "trello_casa",
+  "name": "Trello Casa",
+  "config_flow": true,
+  "documentation": "https://developer.atlassian.com/cloud/trello/guides/rest-api/",
+  "integration_type": "hub",
+  "iot_class": "cloud_polling",
+  "requirements": [],
+  "version": "0.1.0",
+  "codeowners": []
+}

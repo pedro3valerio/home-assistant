@@ -1,0 +1,74 @@
+create_card:
+  name: Criar cartão
+  description: Cria um cartão na board Casa.
+  fields:
+    list_id:
+      name: ID da lista
+      required: true
+      selector:
+        text:
+    name:
+      name: Título
+      required: true
+      selector:
+        text:
+    description:
+      name: Descrição
+      selector:
+        text:
+    due:
+      name: Data limite
+      selector:
+        text:
+    member_ids:
+      name: IDs dos membros Trello
+      selector:
+        object:
+update_card:
+  name: Atualizar cartão
+  description: Atualiza título, descrição ou data limite.
+  fields:
+    card_id:
+      required: true
+      selector:
+        text:
+    name:
+      selector:
+        text:
+    description:
+      selector:
+        text:
+    due:
+      selector:
+        text:
+move_card:
+  name: Mover cartão
+  fields:
+    card_id:
+      required: true
+      selector:
+        text:
+    list_id:
+      required: true
+      selector:
+        text:
+assign_card:
+  name: Atribuir cartão
+  fields:
+    card_id:
+      required: true
+      selector:
+        text:
+    member_ids:
+      required: true
+      selector:
+        object:
+archive_card:
+  name: Arquivar cartão
+  fields:
+    card_id:
+      required: true
+      selector:
+        text:
+sync:
+  name: Sincronizar board Casa

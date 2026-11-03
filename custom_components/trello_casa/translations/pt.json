@@ -1,0 +1,32 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Ligar Trello Casa",
+        "description": "Introduza a chave da API e o token do Trello.",
+        "data": {
+          "api_key": "Chave da API",
+          "token": "Token"
+        }
+      },
+      "board": {
+        "title": "Escolher board",
+        "description": "Selecione a board que será sincronizada.",
+        "data": {
+          "board_id": "Board"
+        }
+      },
+      "mapping": {
+        "title": "Associar utilizadores",
+        "description": "Associe Pedro e Catarina aos utilizadores correspondentes do Home Assistant."
+      }
+    },
+    "error": {
+      "auth_error": "Não foi possível autenticar no Trello.",
+      "cannot_connect": "Não foi possível ler a board selecionada.",
+      "invalid_board": "A board selecionada já não está disponível.",
+      "no_boards": "A conta não tem boards acessíveis.",
+      "duplicate_user": "Cada utilizador do Home Assistant só pode ser associado uma vez."
+    }
+  }
+}

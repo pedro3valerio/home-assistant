@@ -1,0 +1,148 @@
+- id: shelly_estores_cozinha_0730
+  alias: "Shelly - Estores Cozinha - 07:30"
+  description: "Migrado do calendário Shelly: dias úteis, posição 50%."
+  trigger:
+    - platform: time
+      at: "07:30:00"
+  condition:
+    - condition: state
+      entity_id: input_boolean.agendamento_estores_cozinha
+      state: "on"
+    - condition: time
+      weekday:
+        - mon
+        - tue
+        - wed
+        - thu
+        - fri
+  action:
+    - service: cover.set_cover_position
+      target:
+        entity_id: cover.shellyplus2pm_a0dd6c59a0f0
+      data:
+        position: 50
+  mode: single
+
+- id: shelly_estores_escritorio_0830
+  alias: "Shelly - Estores Escritório - 08:30"
+  description: "Migrado do calendário Shelly: dias úteis, posição 40%."
+  initial_state: true
+  trigger:
+    - platform: time
+      at: input_datetime.despertador_estores_escritorio_0830
+  condition:
+    - condition: state
+      entity_id: input_boolean.agendamento_estores_escritorio
+      state: "on"
+    - condition: time
+      weekday:
+        - mon
+        - tue
+        - wed
+        - thu
+        - fri
+  action:
+    - service: cover.set_cover_position
+      target:
+        entity_id: cover.shellyplus2pm_f8b3b7be9758
+      data:
+        position: 40
+  mode: single
+
+- id: shelly_estores_escritorio_0915_desativado
+  alias: "Shelly - Estores Escritório - 09:15"
+  description: "Despertador editável; dias úteis, posição 40%."
+  initial_state: true
+  trigger:
+    - platform: time
+      at: input_datetime.despertador_estores_escritorio_0915
+  condition:
+    - condition: state
+      entity_id: input_boolean.agendamento_estores_escritorio_0915
+      state: "on"
+    - condition: time
+      weekday:
+        - mon
+        - tue
+        - wed
+        - thu
+        - fri
+  action:
+    - service: cover.set_cover_position
+      target:
+        entity_id: cover.shellyplus2pm_f8b3b7be9758
+      data:
+        position: 40
+  mode: single
+
+- id: shelly_cozinha_acender_luz_movimento
+  alias: "Shelly - Cozinha - Acender luz por movimento"
+  description: "Movimento entre 15 minutos antes do pôr do sol e 15 minutos depois do nascer do sol."
+  trigger:
+    - platform: state
+      entity_id: binary_sensor.cozinha_cozinha_sensor_movimento
+      to: "on"
+  condition:
+    - condition: state
+      entity_id: switch.shelly1minig3_e4b063f18824
+      state: "off"
+    - condition: state
+      entity_id: timer.inibicao_sensor_cozinha
+      state: "idle"
+    - condition: sun
+      after: sunset
+      after_offset: "-00:15:00"
+      before: sunrise
+      before_offset: "00:15:00"
+  action:
+    - service: switch.turn_on
+      target:
+        entity_id: switch.shelly1minig3_e4b063f18824
+    - service: input_boolean.turn_on
+      target:
+        entity_id: input_boolean.luz_cozinha_ligada_por_sensor
+  mode: restart
+
+- id: shelly_cozinha_apagar_luz_sem_movimento
+  alias: "Shelly - Cozinha - Apagar luz sem movimento"
+  description: "Desliga a luz 2 minutos depois de deixar de haver movimento, apenas se foi ligada pelo sensor."
+  trigger:
+    - platform: state
+      entity_id: binary_sensor.cozinha_cozinha_sensor_movimento
+      to: "off"
+      for: "00:02:00"
+  condition:
+    - condition: state
+      entity_id: switch.shelly1minig3_e4b063f18824
+      state: "on"
+    - condition: state
+      entity_id: input_boolean.luz_cozinha_ligada_por_sensor
+      state: "on"
+  action:
+    - service: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.luz_cozinha_ligada_por_sensor
+    - service: switch.turn_off
+      target:
+        entity_id: switch.shelly1minig3_e4b063f18824
+  mode: restart
+
+- id: shelly_cozinha_inibir_movimento_apos_desligamento_manual
+  alias: "Shelly - Cozinha - Inibir movimento após desligamento manual"
+  description: "Após desligamento manual de uma luz acesa pelo sensor, ignora movimento durante 5 minutos."
+  trigger:
+    - platform: state
+      entity_id: switch.shelly1minig3_e4b063f18824
+      to: "off"
+  condition:
+    - condition: state
+      entity_id: input_boolean.luz_cozinha_ligada_por_sensor
+      state: "on"
+  action:
+    - service: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.luz_cozinha_ligada_por_sensor
+    - service: timer.start
+      target:
+        entity_id: timer.inibicao_sensor_cozinha
+  mode: restart

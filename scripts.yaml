@@ -1,0 +1,22 @@
+dishwasher_start_eco_45:
+  alias: "Máquina da loiça — Iniciar lavagem"
+  description: "Inicia o programa Eco 45 °C com extra seco e abertura da porta no fim."
+  icon: mdi:dishwasher
+  mode: single
+  sequence:
+    - action: hon.start_program
+      target:
+        device_id: 348a205dd571300d42116c684001245c
+      data:
+        program: eco
+        parameters:
+          delayTime: 0
+          diverterLevel: 0
+          multiDosingLevelRA: 4
+          ecoExpress: 0
+          halfLoad: "0"
+          extraDry: "1"
+          openDoor: "1"
+          hygiene: 0
+          intensive: 0
+          waterHard: 4
