@@ -21,3 +21,13 @@ cp secrets.example.yaml secrets.yaml
 Depois, preencher `secrets.yaml` com os valores reais da instalação.
 
 O dashboard foi exportado a partir do estado gerido pela UI. Depois de alterações feitas na UI, atualizar `dashboards/casa.json` a partir do conteúdo `data.config` correspondente em `.storage/lovelace.dashboard_casa`; o diretório `.storage/` continua deliberadamente fora do Git.
+
+## Docker
+
+O `docker-compose.yml` deste repositório monta a própria pasta como `/config`:
+
+```sh
+docker compose up -d
+```
+
+Os ficheiros ignorados são dados locais da instalação e devem ter um backup separado do Git.
