@@ -89,6 +89,14 @@ TARGET_PARAMETERS_SCHEMA = vol.Schema(
     extra=vol.ALLOW_EXTRA,
 )
 
+CUSTOM_REQUEST_SCHEMA = vol.Schema(
+    {
+        vol.Required("device"): cv.string,
+        vol.Required("parameters", default="{}"): vol.Any(cv.string, dict),
+    },
+    extra=vol.ALLOW_EXTRA,
+)
+
 TARGET_PARAMETER_SCHEMA = vol.Schema(
     {
         vol.Optional(ATTR_DEVICE_ID): cv.device_ids,
@@ -140,6 +148,9 @@ def _minutes_until(target: datetime, now: datetime) -> int:
 
 def get_device_ids(hass, call):
     device_ids = set(call.data.get("device_id", []))
+    device_id = call.data.get("device")
+    if device_id:
+        device_ids.add(device_id)
     entity_ids = call.data.get("entity_id", [])
 
     ent_reg = er.async_get(hass)
@@ -549,7 +560,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
         "turn_off": DEVICE_SERVICE_SCHEMA,
         "turn_light_on": DEVICE_SERVICE_SCHEMA,
         "turn_light_off": DEVICE_SERVICE_SCHEMA,
-        "send_custom_request": TARGET_PARAMETERS_SCHEMA,
+        "send_custom_request": CUSTOM_REQUEST_SCHEMA,
         "climate_turn_health_mode_on": DEVICE_SERVICE_SCHEMA,
         "climate_turn_health_mode_off": DEVICE_SERVICE_SCHEMA,
         "start_program": START_PROGRAM_SCHEMA,
