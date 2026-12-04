@@ -11,7 +11,10 @@ Dir.mktmpdir("awesome-ha-dashboard-test") do |directory|
   source = {
     "resources" => [{"url" => "/local/custom_lovelace/test.js", "type" => "module"}],
     "kiosk_mode" => {"mobile_settings" => {"hide_header" => true, "hide_sidebar" => false}},
-    "views" => [{"title" => "Awesome HA", "path" => "awesome-ha", "sections" => []}],
+    "views" => [
+      {"title" => "Cozinha", "path" => "cozinha", "sections" => [{"type" => "grid", "cards" => [{"type" => "heading", "heading" => "Cozinha"}, {"type" => "button", "name" => "Abrir Awesome HA", "tap_action" => {"action" => "navigate", "navigation_path" => "/dashboard-casa/awesome-ha"}}]}]},
+      {"title" => "Awesome HA", "path" => "awesome-ha", "sections" => []},
+    ],
   }
   runtime = {
     "data" => {
@@ -22,6 +25,7 @@ Dir.mktmpdir("awesome-ha-dashboard-test") do |directory|
         ],
         "kiosk_mode" => {"desktop_settings" => {"hide_header" => false}},
         "views" => [
+          {"title" => "Cozinha", "path" => "cozinha", "sections" => [{"type" => "grid", "cards" => [{"type" => "heading", "heading" => "Cozinha"}]}]},
           {"title" => "Existing", "path" => "existing", "sections" => []},
           {"title" => "Old Awesome", "path" => "awesome-ha", "sections" => []},
           {"title" => "Awesome HA", "path" => "keep-this-view", "sections" => []},
@@ -56,6 +60,9 @@ Dir.mktmpdir("awesome-ha-dashboard-test") do |directory|
   raise "resources were duplicated" unless resource_items.count { |item| item["url"] == "/local/custom_lovelace/test.js" } == 1
   raise "legacy dashboard resource was not preserved" unless resource_items.any? { |item| item["url"] == "/local/legacy.js" }
   raise "resource IDs were not assigned" unless resource_items.all? { |item| item["id"].is_a?(String) && !item["id"].empty? }
+  cozinha = result.fetch("views").find { |view| view["path"] == "cozinha" }
+  navigation = cozinha.fetch("sections").flat_map { |section| section.fetch("cards", []) }.find { |card| card["name"] == "Abrir Awesome HA" }
+  raise "Cozinha navigation card was not synchronized" unless navigation&.dig("tap_action", "navigation_path") == "/dashboard-casa/awesome-ha"
 
   missing_path = File.join(directory, "missing-runtime.json")
   begin

@@ -37,7 +37,11 @@ module AwesomeHADashboardSync
 
       identity = url || JSON.generate(item)
       id = item["id"] || Digest::SHA256.hexdigest(identity)[0, 32]
-      id = Digest::SHA256.hexdigest("#{identity}:#{index}")[0, 32] while used_ids[id]
+      suffix = 0
+      while used_ids[id]
+        suffix += 1
+        id = Digest::SHA256.hexdigest("#{identity}:#{index}:#{suffix}")[0, 32]
+      end
       resources << item.merge("id" => id)
       used_ids[id] = true
       seen_urls[url] = true if url
@@ -71,6 +75,8 @@ module AwesomeHADashboardSync
       views[first_index] = awesome_view
     end
 
+    sync_cozinha_navigation!(source, views)
+
     atomic_write(resources_path, existing_resources, File.file?(resources_path) ? File.stat(resources_path).mode & 0o777 : 0o600)
     atomic_write(runtime_path, runtime, File.stat(runtime_path).mode & 0o777)
   end
@@ -79,6 +85,22 @@ module AwesomeHADashboardSync
     existing.merge(updates) do |_key, old_value, new_value|
       old_value.is_a?(Hash) && new_value.is_a?(Hash) ? deep_merge(old_value, new_value) : new_value
     end
+  end
+
+  def sync_cozinha_navigation!(source, views)
+    source_cozinha = source.fetch("views").find { |view| view["path"] == "cozinha" }
+    runtime_cozinha = views.find { |view| view["path"] == "cozinha" }
+    return unless source_cozinha && runtime_cozinha
+
+    navigation_card = source_cozinha.fetch("sections", []).flat_map { |section| section.fetch("cards", []) }.find { |card| card["name"] == "Abrir Awesome HA" }
+    return unless navigation_card
+
+    section = runtime_cozinha.fetch("sections", []).first
+    return unless section
+
+    cards = section.fetch("cards")
+    existing_index = cards.index { |card| card["name"] == "Abrir Awesome HA" }
+    existing_index ? cards[existing_index] = navigation_card : cards.unshift(navigation_card)
   end
 
   def atomic_write(path, object, mode)

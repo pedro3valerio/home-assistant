@@ -44,7 +44,7 @@
               "show_state": false,
               "tap_action": {
                 "action": "navigate",
-                "navigation_path": "/dashboard/casa/awesome-ha"
+                "navigation_path": "/dashboard-casa/awesome-ha"
               }
             },
             {
@@ -590,7 +590,7 @@
               "show_state": false,
               "tap_action": {
                 "action": "navigate",
-                "navigation_path": "/dashboard/casa/cozinha"
+                "navigation_path": "/dashboard-casa/cozinha"
               }
             },
             {
