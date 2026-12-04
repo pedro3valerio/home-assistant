@@ -50,6 +50,54 @@ START_PROGRAM_SCHEMA = vol.Schema(
     extra=vol.ALLOW_EXTRA,
 )
 
+DEVICE_SERVICE_SCHEMA = vol.Schema(
+    {vol.Required("device"): cv.string},
+    extra=vol.ALLOW_EXTRA,
+)
+
+OVEN_SERVICE_SCHEMA = vol.Schema(
+    {
+        vol.Required("device"): cv.string,
+        vol.Required("program"): cv.string,
+        vol.Required("temperature"): vol.Any(cv.string, vol.Coerce(float)),
+    },
+    extra=vol.ALLOW_EXTRA,
+)
+
+DISHWASHER_SERVICE_SCHEMA = vol.Schema(
+    {
+        vol.Required("device"): cv.string,
+        vol.Required("program"): cv.string,
+    },
+    extra=vol.ALLOW_EXTRA,
+)
+
+SET_MODE_SCHEMA = vol.Schema(
+    {
+        vol.Required("device"): cv.string,
+        vol.Required("mode"): vol.Any(cv.string, vol.Coerce(int)),
+    },
+    extra=vol.ALLOW_EXTRA,
+)
+
+TARGET_PARAMETERS_SCHEMA = vol.Schema(
+    {
+        vol.Optional(ATTR_DEVICE_ID): cv.device_ids,
+        vol.Optional(ATTR_ENTITY_ID): cv.entity_ids,
+        vol.Required("parameters", default="{}"): vol.Any(cv.string, dict),
+    },
+    extra=vol.ALLOW_EXTRA,
+)
+
+TARGET_PARAMETER_SCHEMA = vol.Schema(
+    {
+        vol.Optional(ATTR_DEVICE_ID): cv.device_ids,
+        vol.Optional(ATTR_ENTITY_ID): cv.entity_ids,
+        vol.Required("parameter"): cv.string,
+    },
+    extra=vol.ALLOW_EXTRA,
+)
+
 #TODO merge all programes names in language file
 
 # This method will update a sensor value with the targetted one for a better user experience
@@ -489,7 +537,25 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
         "update_settings": handle_update_settings,
         "get_setting": async_get_setting,
     }
-    schemas = {"start_program": START_PROGRAM_SCHEMA}
+    schemas = {
+        "turn_on_washingmachine": DEVICE_SERVICE_SCHEMA,
+        "turn_on_oven": OVEN_SERVICE_SCHEMA,
+        "turn_on_dishwasher": DISHWASHER_SERVICE_SCHEMA,
+        "turn_on_purifier": DEVICE_SERVICE_SCHEMA,
+        "set_auto_mode_purifier": DEVICE_SERVICE_SCHEMA,
+        "set_sleep_mode_purifier": DEVICE_SERVICE_SCHEMA,
+        "set_max_mode_purifier": DEVICE_SERVICE_SCHEMA,
+        "set_mode": SET_MODE_SCHEMA,
+        "turn_off": DEVICE_SERVICE_SCHEMA,
+        "turn_light_on": DEVICE_SERVICE_SCHEMA,
+        "turn_light_off": DEVICE_SERVICE_SCHEMA,
+        "send_custom_request": TARGET_PARAMETERS_SCHEMA,
+        "climate_turn_health_mode_on": DEVICE_SERVICE_SCHEMA,
+        "climate_turn_health_mode_off": DEVICE_SERVICE_SCHEMA,
+        "start_program": START_PROGRAM_SCHEMA,
+        "update_settings": TARGET_PARAMETERS_SCHEMA,
+        "get_setting": TARGET_PARAMETER_SCHEMA,
+    }
 
     registered_services = hass.data[DOMAIN][SERVICE_REGISTRY]
     for service_name, handler in services.items():
