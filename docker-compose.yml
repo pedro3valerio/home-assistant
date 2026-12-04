@@ -51,7 +51,7 @@ services:
 
   grafana:
     container_name: grafana
-    image: grafana/grafana:13.4.0
+    image: grafana/grafana:13.3.2
     environment:
       TZ: Europe/Lisbon
       GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:?copy .env from .env.example and set the local secrets}

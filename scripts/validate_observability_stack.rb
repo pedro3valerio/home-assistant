@@ -35,7 +35,7 @@ abort "missing services: #{missing_services.join(', ')}" unless missing_services
 expected_images = {
   "nodered" => "nodered/node-red:5.0.10-24",
   "influxdb" => "influxdb:2.7.12",
-  "grafana" => "grafana/grafana:13.4.0",
+  "grafana" => "grafana/grafana:13.3.2",
 }
 expected_images.each do |service, image|
   abort "#{service} image is not pinned" unless services.fetch(service).fetch("image") == image
