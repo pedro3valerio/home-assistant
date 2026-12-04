@@ -6,7 +6,7 @@ dishwasher_start_eco_45:
   sequence:
     - action: hon.start_program
       target:
-        device_id: 348a205dd571300d42116c684001245c
+        entity_id: binary_sensor.dish_washer_status
       data:
         program: eco
         parameters:

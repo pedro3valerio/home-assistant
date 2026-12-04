@@ -5,7 +5,12 @@ import ast
 from datetime import datetime
 from dateutil.tz import gettz
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import ATTR_DEVICE_ID, CONF_EMAIL, CONF_PASSWORD
+from homeassistant.const import (
+    ATTR_DEVICE_ID,
+    ATTR_ENTITY_ID,
+    CONF_EMAIL,
+    CONF_PASSWORD,
+)
 from homeassistant.helpers import config_validation as cv
 from homeassistant.core import HomeAssistant, ServiceCall
 
@@ -35,6 +40,16 @@ CONFIG_SCHEMA = vol.Schema(
     extra=vol.ALLOW_EXTRA,
 )
 
+START_PROGRAM_SCHEMA = vol.Schema(
+    {
+        vol.Optional(ATTR_DEVICE_ID): cv.device_ids,
+        vol.Optional(ATTR_ENTITY_ID): cv.entity_ids,
+        vol.Required("program"): cv.string,
+        vol.Required("parameters", default="{}"): vol.Any(cv.string, dict),
+    },
+    extra=vol.ALLOW_EXTRA,
+)
+
 #TODO merge all programes names in language file
 
 # This method will update a sensor value with the targetted one for a better user experience
@@ -50,10 +65,18 @@ def update_sensor(hass, device_id, mac, sensor_name, state):
             hass.states.async_set(entry.entity_id, state, inputStateObject.attributes)
 
 def get_parameters(call):
-    parameters_str = call.data.get("parameters", "{}")
-    if type(parameters_str) != str:
-        parameters_str = str(parameters_str)
-    return ast.literal_eval(parameters_str)
+    parameters = call.data.get("parameters", {})
+    if isinstance(parameters, dict):
+        return parameters
+    if not isinstance(parameters, str):
+        raise HomeAssistantError("hOn parameters must be a mapping or literal mapping string")
+    try:
+        parsed = ast.literal_eval(parameters)
+    except (SyntaxError, ValueError) as err:
+        raise HomeAssistantError("hOn parameters must be a valid literal mapping") from err
+    if not isinstance(parsed, dict):
+        raise HomeAssistantError("hOn parameters must evaluate to a mapping")
+    return parsed
 
 
 def _minutes_until(target: datetime, now: datetime) -> int:
@@ -466,6 +489,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
         "update_settings": handle_update_settings,
         "get_setting": async_get_setting,
     }
+    schemas = {"start_program": START_PROGRAM_SCHEMA}
 
     registered_services = hass.data[DOMAIN][SERVICE_REGISTRY]
     for service_name, handler in services.items():
@@ -475,7 +499,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry):
             domain=DOMAIN,
             service=service_name,
             service_func=handler,
-            schema=None,
+            schema=schemas.get(service_name),
         )
         registered_services.add(service_name)
 
