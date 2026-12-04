@@ -50,4 +50,10 @@ Validar antes do primeiro arranque:
 docker compose config --quiet
 ```
 
-Depois de arrancar, configurar o servidor Home Assistant e o token de acesso no Node-RED. O datasource InfluxDB do Grafana é provisionado automaticamente; flows Node-RED e dashboards Grafana continuam a ser dados runtime e não são versionados nesta fase.
+Arrancar a stack apenas depois de preencher os segredos:
+
+```sh
+docker compose up -d --wait
+```
+
+Depois de arrancar, abrir Node-RED em `http://<host>:1880`, instalar/configurar os nós Home Assistant e criar o token de acesso do Home Assistant no servidor Node-RED. Abrir Grafana em `http://<host>:3000` e entrar com `GRAFANA_ADMIN_USER`/`GRAFANA_ADMIN_PASSWORD`; confirmar em **Connections → Data sources** que `Home Assistant InfluxDB` está saudável. O datasource InfluxDB do Grafana é provisionado automaticamente; flows Node-RED e dashboards Grafana continuam a ser dados runtime e não são versionados nesta fase.

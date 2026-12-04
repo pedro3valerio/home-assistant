@@ -113,4 +113,12 @@ abort "Grafana datasource bucket must use the Compose variable" unless datasourc
 abort "Grafana datasource token must use the Compose variable" unless datasource.fetch("secureJsonData")["token"] == "$INFLUXDB_GRAFANA_TOKEN"
 abort "Grafana datasource must be prunable" unless provisioning["prune"] == true
 
+readme = File.read(File.join(root, "README.md"))
+["docker compose config --quiet", "docker compose up -d --wait", "http://<host>:1880", "http://<host>:3000", "influxdb_token"].each do |fragment|
+  abort "README missing #{fragment}" unless readme.include?(fragment)
+end
+abort "README must document Node-RED Home Assistant token setup" unless readme.match?(/token.*Node-RED|Node-RED.*token/i)
+abort "README must document Grafana datasource verification" unless readme.match?(/datasource.*Grafana|Grafana.*datasource/i)
+abort "README must keep runtime flows/dashboards out of Git" unless readme.match?(/flows.*dashboards|dashboards.*flows/i)
+
 puts "observability stack contract: OK"
