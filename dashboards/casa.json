@@ -1,4 +1,28 @@
 {
+  "resources": [
+    {
+      "url": "/local/custom_lovelace/xiaomi-vacuum-map-card.js",
+      "type": "module"
+    },
+    {
+      "url": "/local/custom_lovelace/battery-state-card.js",
+      "type": "module"
+    },
+    {
+      "url": "/local/custom_lovelace/mini-graph-card.js",
+      "type": "module"
+    },
+    {
+      "url": "/local/custom_lovelace/kiosk-mode.js",
+      "type": "module"
+    }
+  ],
+  "kiosk_mode": {
+    "mobile_settings": {
+      "hide_header": true,
+      "hide_sidebar": true
+    }
+  },
   "views": [
     {
       "title": "Cozinha",
@@ -535,6 +559,96 @@
               "entity": "todo.done",
               "title": "Concluídas",
               "hide_completed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Awesome HA",
+      "path": "awesome-ha",
+      "type": "sections",
+      "max_columns": 2,
+      "sections": [
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "custom:xiaomi-vacuum-map-card",
+              "title": "Jarbas — mapa e controlo",
+              "entity": "vacuum.jarbas",
+              "vacuum_platform": "Roborock",
+              "map_source": {
+                "image": "/api/image_proxy/image.hall_jarbas_map"
+              },
+              "calibration_source": {
+                "platform": "Roborock"
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "custom:battery-state-card",
+              "title": "Baterias",
+              "sort": "state",
+              "collapse": 4,
+              "colors": {
+                "steps": [
+                  {
+                    "value": 20,
+                    "color": "red"
+                  },
+                  {
+                    "value": 50,
+                    "color": "yellow"
+                  }
+                ]
+              },
+              "filter": {
+                "include": [
+                  {
+                    "name": "attributes.device_class",
+                    "value": "battery"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "cards": [
+            {
+              "type": "custom:mini-graph-card",
+              "name": "Potência Shelly Plug",
+              "entities": [
+                "sensor.shellyplugsg3_d0cf13d9f108_potencia",
+                "sensor.shellyplus2pm_f8b3b7be9758_potencia"
+              ],
+              "hours_to_show": 24,
+              "points_per_hour": 2,
+              "show": {
+                "legend": true,
+                "labels": true
+              }
+            },
+            {
+              "type": "custom:mini-graph-card",
+              "name": "Energia Shelly",
+              "entities": [
+                "sensor.shellyplugsg3_d0cf13d9f108_energia",
+                "sensor.shellyplus2pm_f8b3b7be9758_energia"
+              ],
+              "hours_to_show": 168,
+              "points_per_hour": 0.25,
+              "show": {
+                "graph": "bar",
+                "legend": true,
+                "labels": true
+              }
             }
           ]
         }
