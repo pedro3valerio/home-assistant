@@ -40,31 +40,47 @@ timer:
     duration: "00:05:00"
 
 template:
-  - sensor:
+  - variables:
+      lixo_semanal:
+        - dia: segunda-feira
+          estado: Biorresíduos (castanho) · Embalagens plástico/metal (amarelo)
+          recolha: "23:00 — Biorresíduos (castanho)<br>23:00 — Embalagens plástico/metal (amarelo)"
+        - dia: terça-feira
+          estado: Indiferenciados (cinzento)
+          recolha: "23:00 — Indiferenciados (cinzento)"
+        - dia: quarta-feira
+          estado: Vidro (verde) · Biorresíduos (castanho) · Papel/cartão (azul)
+          recolha: "13:00 — Vidro (verde)<br>23:00 — Biorresíduos (castanho)<br>23:00 — Papel/cartão (azul)"
+        - dia: quinta-feira
+          estado: Indiferenciados (cinzento) · Embalagens plástico/metal (amarelo)
+          recolha: "23:00 — Indiferenciados (cinzento)<br>23:00 — Embalagens plástico/metal (amarelo)"
+        - dia: sexta-feira
+          estado: Biorresíduos (castanho)
+          recolha: "23:00 — Biorresíduos (castanho)"
+        - dia: sábado
+          estado: Sem recolha programada
+          recolha: Sem recolha programada
+        - dia: domingo
+          estado: Indiferenciados (cinzento) · Papel/cartão (azul)
+          recolha: "23:00 — Indiferenciados (cinzento)<br>23:00 — Papel/cartão (azul)"
+    sensor:
       - name: Recolha de lixo hoje
         unique_id: recolha_lixo_hoje
         icon: mdi:trash-can-outline
-        state: >
-          {% set day = now().weekday() %}
-          {% if day == 0 %}
-            Biorresíduos (castanho) · Embalagens plástico/metal (amarelo)
-          {% elif day == 1 %}
-            Indiferenciados (cinzento)
-          {% elif day == 2 %}
-            Vidro (verde) · Biorresíduos (castanho) · Papel/cartão (azul)
-          {% elif day == 3 %}
-            Indiferenciados (cinzento) · Embalagens plástico/metal (amarelo)
-          {% elif day == 4 %}
-            Biorresíduos (castanho)
-          {% elif day == 5 %}
-            Sem recolha programada
-          {% else %}
-            Indiferenciados (cinzento) · Papel/cartão (azul)
-          {% endif %}
+        state: "{{ lixo_semanal[now().weekday()].estado }}"
         attributes:
-          dia_semana: >
-            {% set days = ['segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado', 'domingo'] %}
-            {{ days[now().weekday()] }}
+          dia_semana: "{{ lixo_semanal[now().weekday()].dia }}"
+          calendario_semanal: >
+            ## 📅 Calendário semanal
+
+            | Dia | Recolha prevista |
+            |---|---|
+            {% for day_index in [6, 0, 1, 2, 3, 4, 5] %}
+            {% set day = lixo_semanal[day_index] %}
+            | {{ day.dia | capitalize }} | {{ day.recolha }} |
+            {% endfor %}
+
+            [Fonte: calendário oficial da Portela](https://www.valorsul.pt/media/0c2b0km2/porta-a-porta_predios_portela.pdf) · [SIMAR — horários e tipos de recolha](https://www.simar-louresodivelas.pt/index.php/tipos-de-recolha)
           calendario: Portela — SIMAR / Valorsul
 
 # Load frontend themes from the themes folder

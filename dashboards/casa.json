@@ -509,7 +509,10 @@
             {
               "type": "markdown",
               "title": "Recolha de lixo",
-              "content": "## 📅 Calendário semanal\n\n| Dia | Recolha prevista |\n|---|---|\n| Domingo | 23:00 — Indiferenciados (cinzento)<br>23:00 — Papel/cartão (azul) |\n| Segunda-feira | 23:00 — Biorresíduos (castanho)<br>23:00 — Embalagens plástico/metal (amarelo) |\n| Terça-feira | 23:00 — Indiferenciados (cinzento) |\n| Quarta-feira | 13:00 — Vidro (verde)<br>23:00 — Biorresíduos (castanho)<br>23:00 — Papel/cartão (azul) |\n| Quinta-feira | 23:00 — Indiferenciados (cinzento)<br>23:00 — Embalagens plástico/metal (amarelo) |\n| Sexta-feira | 23:00 — Biorresíduos (castanho) |\n| Sábado | Sem recolha programada |\n\n[Fonte: calendário oficial da Portela](https://www.valorsul.pt/media/0c2b0km2/porta-a-porta_predios_portela.pdf) · [SIMAR — horários e tipos de recolha](https://www.simar-louresodivelas.pt/index.php/tipos-de-recolha)"
+              "content": "{{ state_attr('sensor.recolha_de_lixo_hoje', 'calendario_semanal') }}",
+              "entity_id": [
+                "sensor.recolha_de_lixo_hoje"
+              ]
             },
             {
               "type": "heading",
