@@ -56,6 +56,8 @@ required_mounts.each do |service, target|
 end
 abort "InfluxDB config volume missing" unless services.fetch("influxdb").fetch("volumes", []).any? { |mount| mount.to_s.end_with?(":/etc/influxdb2") }
 abort "Grafana provisioning mount missing" unless services.fetch("grafana").fetch("volumes", []).any? { |mount| mount.to_s.include?("./grafana/provisioning:/etc/grafana/provisioning:ro") }
+abort "Node-RED settings mount missing" unless services.fetch("nodered").fetch("volumes", []).include?("./nodered/settings.js:/data/settings.js:ro")
+abort "Node-RED credential secret wiring missing" unless File.file?(File.join(root, "nodered/settings.js")) && File.read(File.join(root, "nodered/settings.js")).include?("credentialSecret: process.env.NODE_RED_CREDENTIAL_SECRET")
 
 declared_volumes = compose.fetch("volumes", {}).keys
 %w[nodered_data influxdb_data influxdb_config grafana_data].each do |volume|
