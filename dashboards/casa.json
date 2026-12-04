@@ -602,7 +602,7 @@
                 "camera": "camera.hall_jarbas_map"
               },
               "calibration_source": {
-                "camera": true
+                "platform": "Roborock"
               }
             }
           ]
