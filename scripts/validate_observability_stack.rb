@@ -32,9 +32,51 @@ required_services = %w[homeassistant nodered influxdb grafana]
 missing_services = required_services.reject { |name| services.key?(name) }
 abort "missing services: #{missing_services.join(', ')}" unless missing_services.empty?
 
-abort "missing Grafana datasource provisioning" unless File.file?(File.join(root, "grafana/provisioning/datasources/influxdb.yml"))
+expected_images = {
+  "nodered" => "nodered/node-red:5.0.10-24",
+  "influxdb" => "influxdb:2.7.12",
+  "grafana" => "grafana/grafana:13.4.0",
+}
+expected_images.each do |service, image|
+  abort "#{service} image is not pinned" unless services.fetch(service).fetch("image") == image
+end
+
+abort "Node-RED port missing" unless services.fetch("nodered").fetch("ports", []).include?("1880:1880")
+abort "Grafana port missing" unless services.fetch("grafana").fetch("ports", []).include?("3000:3000")
+abort "InfluxDB must not publish a host port" if services.fetch("influxdb").key?("ports")
+
+required_mounts = {
+  "nodered" => "/data",
+  "influxdb" => "/var/lib/influxdb2",
+  "grafana" => "/var/lib/grafana",
+}
+required_mounts.each do |service, target|
+  mounts = services.fetch(service).fetch("volumes", [])
+  abort "#{service} volume #{target} missing" unless mounts.any? { |mount| mount.to_s.end_with?(":#{target}") }
+end
+abort "InfluxDB config volume missing" unless services.fetch("influxdb").fetch("volumes", []).any? { |mount| mount.to_s.end_with?(":/etc/influxdb2") }
+abort "Grafana provisioning mount missing" unless services.fetch("grafana").fetch("volumes", []).any? { |mount| mount.to_s.include?("./grafana/provisioning:/etc/grafana/provisioning:ro") }
+
+declared_volumes = compose.fetch("volumes", {}).keys
+%w[nodered_data influxdb_data influxdb_config grafana_data].each do |volume|
+  abort "missing named volume #{volume}" unless declared_volumes.include?(volume)
+end
+
+services.each do |service, definition|
+  next unless %w[homeassistant nodered influxdb grafana].include?(service)
+  attached_networks = definition.fetch("networks", [])
+  attached_networks = attached_networks.keys if attached_networks.is_a?(Hash)
+  abort "#{service} is not on the observability network" unless attached_networks.include?("homeassistant_observability")
+end
 
 network_names = compose.fetch("networks", {}).keys
 abort "missing observability network" unless network_names.include?("homeassistant_observability")
+
+if ARGV == ["--compose"]
+  puts "observability Compose contract: OK"
+  exit
+end
+
+abort "missing Grafana datasource provisioning" unless File.file?(File.join(root, "grafana/provisioning/datasources/influxdb.yml"))
 
 puts "observability stack contract: OK"

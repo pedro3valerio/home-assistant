@@ -8,4 +8,75 @@ services:
       TZ: Europe/Lisbon
     volumes:
       - .:/config
+    networks:
+      - homeassistant_observability
     restart: unless-stopped
+
+  nodered:
+    container_name: nodered
+    image: nodered/node-red:5.0.10-24
+    environment:
+      TZ: Europe/Lisbon
+      NODE_RED_CREDENTIAL_SECRET: ${NODE_RED_CREDENTIAL_SECRET:?copy .env from .env.example and set the local secrets}
+    ports:
+      - "1880:1880"
+    volumes:
+      - nodered_data:/data
+    networks:
+      - homeassistant_observability
+    restart: unless-stopped
+
+  influxdb:
+    container_name: influxdb
+    image: influxdb:2.7.12
+    environment:
+      TZ: Europe/Lisbon
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: ${INFLUXDB_INIT_USERNAME:?copy .env from .env.example and set the local secrets}
+      DOCKER_INFLUXDB_INIT_PASSWORD: ${INFLUXDB_INIT_PASSWORD:?copy .env from .env.example and set the local secrets}
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUXDB_INIT_ADMIN_TOKEN:?copy .env from .env.example and set the local secrets}
+      DOCKER_INFLUXDB_INIT_ORG: homeassistant
+      DOCKER_INFLUXDB_INIT_BUCKET: home_assistant
+    volumes:
+      - influxdb_data:/var/lib/influxdb2
+      - influxdb_config:/etc/influxdb2
+    networks:
+      - homeassistant_observability
+    healthcheck:
+      test: ["CMD", "influx", "ping", "--host", "http://localhost:8086"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+  grafana:
+    container_name: grafana
+    image: grafana/grafana:13.4.0
+    environment:
+      TZ: Europe/Lisbon
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:?copy .env from .env.example and set the local secrets}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?copy .env from .env.example and set the local secrets}
+      INFLUXDB_ORG: homeassistant
+      INFLUXDB_BUCKET: home_assistant
+      INFLUXDB_GRAFANA_TOKEN: ${INFLUXDB_GRAFANA_TOKEN:?copy .env from .env.example and set the local secrets}
+    ports:
+      - "3000:3000"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+    networks:
+      - homeassistant_observability
+    depends_on:
+      influxdb:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  nodered_data:
+  influxdb_data:
+  influxdb_config:
+  grafana_data:
+
+networks:
+  homeassistant_observability:
+    name: homeassistant_observability
