@@ -102,4 +102,15 @@ end
 
 abort "missing Grafana datasource provisioning" unless File.file?(File.join(root, "grafana/provisioning/datasources/influxdb.yml"))
 
+provisioning = YAML.load_file(File.join(root, "grafana/provisioning/datasources/influxdb.yml"))
+datasource = provisioning.fetch("datasources").find { |entry| entry["name"] == "Home Assistant InfluxDB" }
+abort "missing Home Assistant Grafana datasource" unless datasource
+abort "Grafana datasource must use proxy access" unless datasource["access"] == "proxy"
+abort "Grafana datasource URL must use the InfluxDB service" unless datasource["url"] == "http://influxdb:8086"
+abort "Grafana datasource must use Flux" unless datasource.fetch("jsonData")["version"] == "Flux"
+abort "Grafana datasource organization must use the Compose variable" unless datasource.fetch("jsonData")["organization"] == "$INFLUXDB_ORG"
+abort "Grafana datasource bucket must use the Compose variable" unless datasource.fetch("jsonData")["defaultBucket"] == "$INFLUXDB_BUCKET"
+abort "Grafana datasource token must use the Compose variable" unless datasource.fetch("secureJsonData")["token"] == "$INFLUXDB_GRAFANA_TOKEN"
+abort "Grafana datasource must be prunable" unless provisioning["prune"] == true
+
 puts "observability stack contract: OK"
