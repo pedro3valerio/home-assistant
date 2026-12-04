@@ -20,7 +20,7 @@
   "kiosk_mode": {
     "mobile_settings": {
       "hide_header": true,
-      "hide_sidebar": true
+      "hide_sidebar": false
     }
   },
   "views": [
@@ -579,10 +579,10 @@
               "entity": "vacuum.jarbas",
               "vacuum_platform": "Roborock",
               "map_source": {
-                "image": "/api/image_proxy/image.hall_jarbas_map"
+                "camera": "camera.hall_jarbas_map"
               },
               "calibration_source": {
-                "platform": "Roborock"
+                "camera": true
               }
             }
           ]

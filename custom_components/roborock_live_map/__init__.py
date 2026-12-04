@@ -49,6 +49,7 @@ CARD_FILE = "roborock-schedule-card.js"
 PLATFORMS = [
     Platform.BINARY_SENSOR,
     Platform.BUTTON,
+    Platform.CAMERA,
     Platform.IMAGE,
     Platform.SELECT,
     Platform.SENSOR,

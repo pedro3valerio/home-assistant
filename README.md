@@ -65,8 +65,8 @@ O dashboard exportado inclui uma vista `Awesome HA` com mapa do Roborock, estado
 Depois de atualizar o checkout de deploy, sincronizar a vista exportada para o dashboard gerido pela UI e reiniciar o Home Assistant:
 
 ```sh
-ruby scripts/sync_awesome_ha_dashboard.rb /config/.storage/lovelace.dashboard_casa
+ruby scripts/sync_awesome_ha_dashboard.rb .storage/lovelace.dashboard_casa
 docker compose restart homeassistant
 ```
 
-O sincronizador substitui apenas a vista `Awesome HA`, os recursos locais e a configuração kiosk mobile; preserva as restantes vistas e é seguro repetir.
+O sincronizador atualiza a coleção global `.storage/lovelace_resources`, substitui apenas a vista `Awesome HA` e faz merge da configuração kiosk mobile; preserva as restantes vistas/configurações e é seguro repetir.
