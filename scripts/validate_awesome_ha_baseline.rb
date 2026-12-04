@@ -50,6 +50,8 @@ end
 map_card = awesome_view.fetch("sections").flat_map { |section| section.fetch("cards") }.find { |card| card["type"] == "custom:xiaomi-vacuum-map-card" }
 abort "Awesome HA map card must use the authenticated camera entity" unless map_card.dig("map_source", "camera") == "camera.hall_jarbas_map"
 abort "Awesome HA map card must derive calibration from the camera" unless map_card.dig("calibration_source", "camera") == true
+abort "Awesome HA view must provide mobile navigation back to Cozinha" unless card_types.include?("/dashboard/casa/cozinha")
+abort "Cozinha view must provide mobile navigation to Awesome HA" unless JSON.generate(dashboard).include?("/dashboard/casa/awesome-ha")
 camera_path = File.join(root, "custom_components/roborock_live_map/camera.py")
 abort "missing Roborock live map camera platform" unless File.file?(camera_path)
 abort "Roborock live map camera platform is not forwarded" unless File.read(File.join(root, "custom_components/roborock_live_map/__init__.py")).include?("Platform.CAMERA")

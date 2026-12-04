@@ -11,7 +11,7 @@ The baseline adds four frontend capabilities:
 - Xiaomi Vacuum Map Card `v2.4.1` for the existing `vacuum.jarbas` Roborock entity and an authenticated `camera.hall_jarbas_map` map camera.
 - Battery State Card `v4.3.0`, filtered to entities with Home Assistant's `battery` device class.
 - Mini Graph Card `v0.13.0`, used for existing Shelly power and energy sensors.
-- Kiosk Mode `v16.0.0`, enabled for mobile dashboard sessions.
+- Kiosk Mode `v16.0.0`, enabled for mobile dashboard sessions, with explicit view navigation buttons.
 
 The exported dashboard remains the versioned source of truth. A small runtime synchronizer updates the global Lovelace resource collection and UI-managed dashboard config on the deployment checkout, because `.storage/` is intentionally ignored by Git.
 
@@ -40,7 +40,7 @@ The exported dashboard remains the versioned source of truth. A small runtime sy
 
 - Assets are downloaded from the upstream GitHub release pages and retained with exact versions.
 - The map card uses a local authenticated camera entity backed by the existing live map data; no new vacuum integration is introduced.
-- Kiosk Mode is scoped to mobile sessions, hiding the header while preserving the sidebar for view navigation and administration.
+- Kiosk Mode is scoped to mobile sessions, hiding the header while preserving sidebar access and explicit view navigation.
 - Runtime `.storage/` changes are local deployment state and are never committed.
 
 ## Acceptance criteria

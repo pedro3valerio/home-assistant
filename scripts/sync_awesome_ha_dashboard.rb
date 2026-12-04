@@ -29,19 +29,30 @@ module AwesomeHADashboardSync
     existing_items = (existing_resources.dig("data", "items") || []) + legacy_config_resources
     resources = []
     seen_urls = {}
-    existing_items.each do |item|
+    used_ids = {}
+    existing_items.each_with_index do |item, index|
       url = item["url"]
       next if url && managed_urls.include?(url)
       next if url && seen_urls[url]
 
-      resources << item
+      identity = url || JSON.generate(item)
+      id = item["id"] || Digest::SHA256.hexdigest(identity)[0, 32]
+      id = Digest::SHA256.hexdigest("#{identity}:#{index}")[0, 32] while used_ids[id]
+      resources << item.merge("id" => id)
+      used_ids[id] = true
       seen_urls[url] = true if url
     end
     managed_resources.each do |resource|
       existing = existing_items.find { |item| item["url"] == resource.fetch("url") }
-      resources << resource.merge(
-        "id" => existing&.fetch("id", nil) || resource["id"] || Digest::SHA256.hexdigest(resource.fetch("url"))[0, 32],
-      )
+      identity = resource.fetch("url")
+      id = existing&.fetch("id", nil) || resource["id"] || Digest::SHA256.hexdigest(identity)[0, 32]
+      suffix = 0
+      while used_ids[id]
+        suffix += 1
+        id = Digest::SHA256.hexdigest("#{identity}:#{suffix}")[0, 32]
+      end
+      resources << resource.merge("id" => id)
+      used_ids[id] = true
     end
     existing_resources["version"] = 1
     existing_resources["minor_version"] ||= 1
@@ -51,10 +62,7 @@ module AwesomeHADashboardSync
 
     config["kiosk_mode"] = deep_merge(config.fetch("kiosk_mode", {}), source.fetch("kiosk_mode"))
     views = config.fetch("views")
-    matching_indexes = views.each_index.select do |index|
-      view = views.fetch(index)
-      view["path"] == awesome_view["path"] || view["title"] == "Awesome HA"
-    end
+    matching_indexes = views.each_index.select { |index| views.fetch(index)["path"] == awesome_view["path"] }
     if matching_indexes.empty?
       views << awesome_view
     else

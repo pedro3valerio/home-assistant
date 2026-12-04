@@ -39,6 +39,16 @@
             },
             {
               "type": "button",
+              "name": "Abrir Awesome HA",
+              "icon": "mdi:view-dashboard",
+              "show_state": false,
+              "tap_action": {
+                "action": "navigate",
+                "navigation_path": "/dashboard/casa/awesome-ha"
+              }
+            },
+            {
+              "type": "button",
               "entity": "script.dishwasher_start_eco_45",
               "name": "Iniciar lavagem",
               "icon": "mdi:dishwasher",
@@ -573,6 +583,16 @@
         {
           "type": "grid",
           "cards": [
+            {
+              "type": "button",
+              "name": "Voltar à Cozinha",
+              "icon": "mdi:arrow-left",
+              "show_state": false,
+              "tap_action": {
+                "action": "navigate",
+                "navigation_path": "/dashboard/casa/cozinha"
+              }
+            },
             {
               "type": "custom:xiaomi-vacuum-map-card",
               "title": "Jarbas — mapa e controlo",

@@ -24,6 +24,7 @@ Dir.mktmpdir("awesome-ha-dashboard-test") do |directory|
         "views" => [
           {"title" => "Existing", "path" => "existing", "sections" => []},
           {"title" => "Old Awesome", "path" => "awesome-ha", "sections" => []},
+          {"title" => "Awesome HA", "path" => "keep-this-view", "sections" => []},
         ],
       },
     },
@@ -43,8 +44,9 @@ Dir.mktmpdir("awesome-ha-dashboard-test") do |directory|
   2.times { AwesomeHADashboardSync.sync(source_path, runtime_path, resources_path) }
   result = JSON.parse(File.read(runtime_path)).fetch("data").fetch("config")
   raise "existing view was not preserved" unless result.fetch("views").any? { |view| view["title"] == "Existing" }
-  raise "Awesome HA view was duplicated" unless result.fetch("views").count { |view| view["title"] == "Awesome HA" } == 1
+  raise "Awesome HA view was duplicated" unless result.fetch("views").count { |view| view["path"] == "awesome-ha" } == 1
   raise "old Awesome HA view was not replaced" if result.fetch("views").any? { |view| view["title"] == "Old Awesome" }
+  raise "independent same-title view was removed" unless result.fetch("views").any? { |view| view["path"] == "keep-this-view" }
   raise "kiosk mode was not synced" unless result.dig("kiosk_mode", "mobile_settings", "hide_header") == true && result.dig("kiosk_mode", "mobile_settings", "hide_sidebar") == false
   raise "desktop kiosk settings were not preserved" unless result.dig("kiosk_mode", "desktop_settings", "hide_header") == false
   raise "dashboard resource list was not removed from runtime config" if result.key?("resources")
@@ -53,6 +55,7 @@ Dir.mktmpdir("awesome-ha-dashboard-test") do |directory|
   raise "unrelated resources were not preserved" unless resource_items.any? { |item| item["url"] == "/local/keep.js" }
   raise "resources were duplicated" unless resource_items.count { |item| item["url"] == "/local/custom_lovelace/test.js" } == 1
   raise "legacy dashboard resource was not preserved" unless resource_items.any? { |item| item["url"] == "/local/legacy.js" }
+  raise "resource IDs were not assigned" unless resource_items.all? { |item| item["id"].is_a?(String) && !item["id"].empty? }
 
   missing_path = File.join(directory, "missing-runtime.json")
   begin
@@ -61,6 +64,7 @@ Dir.mktmpdir("awesome-ha-dashboard-test") do |directory|
   rescue Errno::ENOENT
     # Expected: do not create or mutate resources when runtime storage is absent.
   end
+  raise "missing resources storage was created" if File.exist?(File.join(directory, "missing-resources"))
 end
 
 puts "Awesome HA dashboard sync contract: OK"
