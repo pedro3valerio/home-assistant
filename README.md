@@ -31,3 +31,23 @@ docker compose up -d
 ```
 
 Os ficheiros ignorados são dados locais da instalação e devem ter um backup separado do Git.
+
+## Node-RED, InfluxDB e Grafana
+
+Esta instalação usa Home Assistant Container, por isso Node-RED, InfluxDB e Grafana são serviços Docker no mesmo Compose, não Apps/Add-ons do Supervisor.
+
+Antes de iniciar a stack de observabilidade:
+
+```sh
+cp .env.example .env
+```
+
+Preencher todos os valores de `.env` e acrescentar `influxdb_token` ao `secrets.yaml` local. Não versionar nenhum destes ficheiros. O Compose publica Node-RED em `http://<host>:1880` e Grafana em `http://<host>:3000`; o InfluxDB fica apenas na rede interna Docker.
+
+Validar antes do primeiro arranque:
+
+```sh
+docker compose config --quiet
+```
+
+Depois de arrancar, configurar o servidor Home Assistant e o token de acesso no Node-RED. O datasource InfluxDB do Grafana é provisionado automaticamente; flows Node-RED e dashboards Grafana continuam a ser dados runtime e não são versionados nesta fase.
