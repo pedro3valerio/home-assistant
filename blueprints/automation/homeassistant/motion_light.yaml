@@ -29,6 +29,15 @@ blueprint:
           min: 0
           max: 3600
           unit_of_measurement: seconds
+    max_motion_wait:
+      name: Maximum sensor wait
+      description: Maximum time to wait for the sensor to report no motion before turning the light off.
+      default: 1800
+      selector:
+        number:
+          min: 300
+          max: 86400
+          unit_of_measurement: seconds
 
 # If motion is detected within the delay,
 # we restart the script.
@@ -51,6 +60,9 @@ actions:
       entity_id: !input motion_entity
       from: "on"
       to: "off"
+    # A stuck or unavailable sensor must not keep this run alive forever.
+    timeout: !input max_motion_wait
+    continue_on_timeout: true
   - alias: "Wait the number of seconds that has been set"
     delay: !input no_motion_wait
   - alias: "Turn off the light"

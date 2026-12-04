@@ -49,6 +49,15 @@ blueprint:
       default: []
       selector:
         action:
+    response_timeout:
+      name: "Response Timeout"
+      description: "Maximum time to wait for a confirmation or dismissal before ending the script without running either action."
+      default: 900
+      selector:
+        number:
+          min: 60
+          max: 86400
+          unit_of_measurement: seconds
 
 mode: restart
 
@@ -79,6 +88,8 @@ sequence:
         event_type: mobile_app_notification_action
         event_data:
           action: "{{ action_dismiss }}"
+    timeout: !input response_timeout
+    continue_on_timeout: false
   - choose:
       - conditions: "{{ wait.trigger.event.data.action == action_confirm }}"
         sequence: !input confirm_action
