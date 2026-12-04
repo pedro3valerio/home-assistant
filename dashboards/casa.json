@@ -20,8 +20,8 @@
               "icon": "mdi:dishwasher",
               "show_state": false,
               "tap_action": {
-                "action": "call-service",
-                "service": "script.turn_on",
+                "action": "perform-action",
+                "perform_action": "script.turn_on",
                 "target": {
                   "entity_id": "script.dishwasher_start_eco_45"
                 },
@@ -129,8 +129,8 @@
                   "icon": "mdi:play-circle",
                   "show_state": false,
                   "tap_action": {
-                    "action": "call-service",
-                    "service": "vacuum.start",
+                    "action": "perform-action",
+                    "perform_action": "vacuum.start",
                     "target": {
                       "entity_id": "vacuum.jarbas"
                     },
@@ -145,8 +145,8 @@
                   "icon": "mdi:home-import-outline",
                   "show_state": false,
                   "tap_action": {
-                    "action": "call-service",
-                    "service": "vacuum.return_to_base",
+                    "action": "perform-action",
+                    "perform_action": "vacuum.return_to_base",
                     "target": {
                       "entity_id": "vacuum.jarbas"
                     }
@@ -158,8 +158,8 @@
                   "icon": "mdi:target",
                   "show_state": false,
                   "tap_action": {
-                    "action": "call-service",
-                    "service": "vacuum.clean_spot",
+                    "action": "perform-action",
+                    "perform_action": "vacuum.clean_spot",
                     "target": {
                       "entity_id": "vacuum.jarbas"
                     }
@@ -171,8 +171,8 @@
                   "icon": "mdi:map-marker",
                   "show_state": false,
                   "tap_action": {
-                    "action": "call-service",
-                    "service": "vacuum.locate",
+                    "action": "perform-action",
+                    "perform_action": "vacuum.locate",
                     "target": {
                       "entity_id": "vacuum.jarbas"
                     }
@@ -195,8 +195,8 @@
                   "icon": "mdi:volume-low",
                   "show_state": false,
                   "tap_action": {
-                    "action": "call-service",
-                    "service": "vacuum.set_fan_speed",
+                    "action": "perform-action",
+                    "perform_action": "vacuum.set_fan_speed",
                     "target": {
                       "entity_id": "vacuum.jarbas"
                     },
@@ -211,8 +211,8 @@
                   "icon": "mdi:fan",
                   "show_state": false,
                   "tap_action": {
-                    "action": "call-service",
-                    "service": "vacuum.set_fan_speed",
+                    "action": "perform-action",
+                    "perform_action": "vacuum.set_fan_speed",
                     "target": {
                       "entity_id": "vacuum.jarbas"
                     },
@@ -227,8 +227,8 @@
                   "icon": "mdi:fan-plus",
                   "show_state": false,
                   "tap_action": {
-                    "action": "call-service",
-                    "service": "vacuum.set_fan_speed",
+                    "action": "perform-action",
+                    "perform_action": "vacuum.set_fan_speed",
                     "target": {
                       "entity_id": "vacuum.jarbas"
                     },
@@ -243,8 +243,8 @@
                   "icon": "mdi:fan-speed-3",
                   "show_state": false,
                   "tap_action": {
-                    "action": "call-service",
-                    "service": "vacuum.set_fan_speed",
+                    "action": "perform-action",
+                    "perform_action": "vacuum.set_fan_speed",
                     "target": {
                       "entity_id": "vacuum.jarbas"
                     },
@@ -270,8 +270,8 @@
                   "icon": "mdi:sofa",
                   "show_state": false,
                   "tap_action": {
-                    "action": "call-service",
-                    "service": "vacuum.clean_area",
+                    "action": "perform-action",
+                    "perform_action": "vacuum.clean_area",
                     "target": {
                       "entity_id": "vacuum.jarbas"
                     },
@@ -291,8 +291,8 @@
                   "icon": "mdi:countertop",
                   "show_state": false,
                   "tap_action": {
-                    "action": "call-service",
-                    "service": "vacuum.clean_area",
+                    "action": "perform-action",
+                    "perform_action": "vacuum.clean_area",
                     "target": {
                       "entity_id": "vacuum.jarbas"
                     },
@@ -312,8 +312,8 @@
                   "icon": "mdi:bed",
                   "show_state": false,
                   "tap_action": {
-                    "action": "call-service",
-                    "service": "vacuum.clean_area",
+                    "action": "perform-action",
+                    "perform_action": "vacuum.clean_area",
                     "target": {
                       "entity_id": "vacuum.jarbas"
                     },
@@ -333,8 +333,8 @@
                   "icon": "mdi:door-open",
                   "show_state": false,
                   "tap_action": {
-                    "action": "call-service",
-                    "service": "vacuum.clean_area",
+                    "action": "perform-action",
+                    "perform_action": "vacuum.clean_area",
                     "target": {
                       "entity_id": "vacuum.jarbas"
                     },
@@ -354,8 +354,8 @@
                   "icon": "mdi:desk",
                   "show_state": false,
                   "tap_action": {
-                    "action": "call-service",
-                    "service": "vacuum.clean_area",
+                    "action": "perform-action",
+                    "perform_action": "vacuum.clean_area",
                     "target": {
                       "entity_id": "vacuum.jarbas"
                     },
@@ -375,8 +375,8 @@
                   "icon": "mdi:arrow-left-right",
                   "show_state": false,
                   "tap_action": {
-                    "action": "call-service",
-                    "service": "vacuum.clean_area",
+                    "action": "perform-action",
+                    "perform_action": "vacuum.clean_area",
                     "target": {
                       "entity_id": "vacuum.jarbas"
                     },
@@ -396,8 +396,8 @@
                   "icon": "mdi:bed-outline",
                   "show_state": false,
                   "tap_action": {
-                    "action": "call-service",
-                    "service": "vacuum.clean_area",
+                    "action": "perform-action",
+                    "perform_action": "vacuum.clean_area",
                     "target": {
                       "entity_id": "vacuum.jarbas"
                     },
@@ -417,8 +417,8 @@
                   "icon": "mdi:toilet",
                   "show_state": false,
                   "tap_action": {
-                    "action": "call-service",
-                    "service": "vacuum.clean_area",
+                    "action": "perform-action",
+                    "perform_action": "vacuum.clean_area",
                     "target": {
                       "entity_id": "vacuum.jarbas"
                     },
@@ -438,8 +438,8 @@
                   "icon": "mdi:toilet",
                   "show_state": false,
                   "tap_action": {
-                    "action": "call-service",
-                    "service": "vacuum.clean_area",
+                    "action": "perform-action",
+                    "perform_action": "vacuum.clean_area",
                     "target": {
                       "entity_id": "vacuum.jarbas"
                     },
