@@ -2,6 +2,27 @@
 # Loads default set of integrations. Do not remove.
 default_config:
 
+influxdb:
+  api_version: 2
+  host: influxdb
+  port: 8086
+  ssl: false
+  token: !secret influxdb_token
+  organization: homeassistant
+  bucket: home_assistant
+  precision: s
+  include:
+    domains:
+      - sensor
+      - binary_sensor
+      - climate
+      - cover
+      - light
+      - switch
+      - vacuum
+      - weather
+      - sun
+
 input_boolean:
   agendamento_estores_cozinha:
     name: Agendamento Estores Cozinha

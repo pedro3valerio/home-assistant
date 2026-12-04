@@ -77,6 +77,29 @@ if ARGV == ["--compose"]
   exit
 end
 
+configuration = File.read(File.join(root, "configuration.yaml"))
+abort "missing Home Assistant influxdb block" unless configuration.match?(/^influxdb:/)
+{
+  "api_version" => "api_version: 2",
+  "host" => "host: influxdb",
+  "port" => "port: 8086",
+  "ssl" => "ssl: false",
+  "organization" => "organization: homeassistant",
+  "bucket" => "bucket: home_assistant",
+  "token" => "token: !secret influxdb_token",
+  "precision" => "precision: s",
+}.each do |name, fragment|
+  abort "missing InfluxDB #{name} setting" unless configuration.include?(fragment)
+end
+%w[sensor binary_sensor climate cover light switch vacuum weather sun].each do |domain|
+  abort "missing InfluxDB include domain #{domain}" unless configuration.include?("- #{domain}")
+end
+
+if ARGV == ["--influxdb"]
+  puts "Home Assistant InfluxDB contract: OK"
+  exit
+end
+
 abort "missing Grafana datasource provisioning" unless File.file?(File.join(root, "grafana/provisioning/datasources/influxdb.yml"))
 
 puts "observability stack contract: OK"
