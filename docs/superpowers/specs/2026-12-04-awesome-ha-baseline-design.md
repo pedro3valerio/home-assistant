@@ -39,7 +39,7 @@ The exported dashboard remains the versioned source of truth. A small runtime sy
 ## Constraints and decisions
 
 - Assets are downloaded from the upstream GitHub release pages and retained with exact versions.
-- The map card uses a local authenticated camera entity for the image and the card's Roborock calibration template; no new vacuum integration is introduced.
+- The map card uses a local authenticated camera entity for the image and the existing live-map image entity for calibration metadata; no new vacuum integration is introduced.
 - Kiosk Mode is scoped to mobile sessions, hiding the header while preserving sidebar access and explicit view navigation.
 - Runtime `.storage/` changes are local deployment state and are never committed.
 
