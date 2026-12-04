@@ -40,9 +40,11 @@ CONFIG_SCHEMA = vol.Schema(
     extra=vol.ALLOW_EXTRA,
 )
 
+DEVICE_IDS_SCHEMA = vol.All(cv.ensure_list, [cv.string])
+
 START_PROGRAM_SCHEMA = vol.Schema(
     {
-        vol.Optional(ATTR_DEVICE_ID): cv.device_ids,
+        vol.Optional(ATTR_DEVICE_ID): DEVICE_IDS_SCHEMA,
         vol.Optional(ATTR_ENTITY_ID): cv.entity_ids,
         vol.Required("program"): cv.string,
         vol.Required("parameters", default="{}"): vol.Any(cv.string, dict),
@@ -82,7 +84,7 @@ SET_MODE_SCHEMA = vol.Schema(
 
 TARGET_PARAMETERS_SCHEMA = vol.Schema(
     {
-        vol.Optional(ATTR_DEVICE_ID): cv.device_ids,
+        vol.Optional(ATTR_DEVICE_ID): DEVICE_IDS_SCHEMA,
         vol.Optional(ATTR_ENTITY_ID): cv.entity_ids,
         vol.Required("parameters", default="{}"): vol.Any(cv.string, dict),
     },
@@ -99,7 +101,7 @@ CUSTOM_REQUEST_SCHEMA = vol.Schema(
 
 TARGET_PARAMETER_SCHEMA = vol.Schema(
     {
-        vol.Optional(ATTR_DEVICE_ID): cv.device_ids,
+        vol.Optional(ATTR_DEVICE_ID): DEVICE_IDS_SCHEMA,
         vol.Optional(ATTR_ENTITY_ID): cv.entity_ids,
         vol.Required("parameter"): cv.string,
     },
